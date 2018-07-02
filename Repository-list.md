@@ -4,11 +4,11 @@ The repositories used actively in KernelCI development are:
 
 * [kernelci-backend](https://github.com/kernelci/kernelci-backend) contains the API code (http://api.kernelci.org), it can be installed using the ansible playbook distributed in the repository [kernelci-backend-config](https://github.com/kernelci/kernelci-backend-config)
 
-* [kernelci-frontend](https://github.com/kernelci/kernelci-frontend) contains the API code (http://api.kernelci.org), it can be installed using the ansible playbook distributed in the repository [kernelci-frontend-config](https://github.com/kernelci/kernelci-frontend-config)
+* [kernelci-frontend](https://github.com/kernelci/kernelci-frontend) contains the website code (http://kernelci.org), it can be installed using the ansible playbook distributed in the repository [kernelci-frontend-config](https://github.com/kernelci/kernelci-frontend-config)
 
 * [kernelci-build](https://github.com/kernelci/kernelci-build) contains all the scripts to build the kernels in production KernelCI and the code for other jenkins jobs needed to build the tarballs used by the lava tests. Never send a pull request to this repository directly, instead send your changes to the repository [kernelci-build-staging](https://github.com/kernelci/kernelci-build-staging)
 
-* [kernelci-doc](https://github.com/kernelci/kernelci-doc). The only purpose of this repository is to enable the wiki that you're reading now.
+* [kernelci-doc](https://github.com/kernelci/kernelci-doc). The only purpose of this repository is to enable the wiki that you're reading now and for having a place to add the images and other files.
 
 
 Other repositories that are kept around for historical reasons are:
