@@ -10,6 +10,11 @@ The repositories used actively in KernelCI development are:
 
 * [kernelci-doc](https://github.com/kernelci/kernelci-doc). The only purpose of this repository is to enable the wiki that you're reading now and for having a place to add the images and other files.
 
+Reposi
 
-Other repositories that are kept around for historical reasons are:
+Other repositories that are kept around for supporting the development of KernelCI:
 
+* [buildroot](https://github.com/kernelci/buildroot) It's a fork of the official buildroot repository, it contains the code used to generate the buildroot images hosted at https://storage.kernelci.org/images/rootfs/buildroot/
+
+* [builder-config2](https://github.com/kernelci/builder-config2) Ansible playbook with configuration for kernel builders of the kernelci.org infrastructure.
+ 
