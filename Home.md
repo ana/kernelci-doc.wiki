@@ -21,3 +21,4 @@ For the _staging_ infrastructure:
 * Mailing lists:
   * [KernelCI discussions](https://groups.io/g/kernelci) - [(list messages are public)](https://groups.io/g/kernelci/topics)
   * [Kernel Build Repors](https://lists.linaro.org/mailman/listinfo/kernel-build-reports) 
+* Private mail: info AT kernelci.org
