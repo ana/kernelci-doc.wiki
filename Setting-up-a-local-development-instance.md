@@ -11,6 +11,6 @@ Another solution, tested under Debian 9 (Stretch) using several VM is documented
 The DNS name for every VM / service are:
 
 * **lava** (for LAVA
-* **frontend **(for kernelci frontend)
+* **frontend** (for kernelci frontend)
 * **backend** with a second CNAME **storage** (for the kernelci backend and for the storage of builds logs and files)
 * **ci** for jenkins
