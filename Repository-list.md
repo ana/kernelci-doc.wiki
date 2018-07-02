@@ -10,16 +10,15 @@ The repositories used actively in KernelCI development are:
 
 * [kernelci-doc](https://github.com/kernelci/kernelci-doc). The only purpose of this repository is to enable the wiki that you're reading now and for having a place to add the images and other files.
 
+* [kci_admin](https://github.com/kernelci/kci_admin) contains kci a tool to help with various KernelCI admin operations, such as managing API tokens.
 
 Other repositories that are kept around for supporting the development of KernelCI:
 
 * [buildroot](https://github.com/kernelci/buildroot) It's a fork of the official buildroot repository, it contains the code used to generate the buildroot images hosted at https://storage.kernelci.org/images/rootfs/buildroot/
 
-* [builder-config2](https://github.com/kernelci/builder-config2) Ansible playbook with configuration for kernel builders of the kernelci.org infrastructure.
+* [builder-config2](https://github.com/kernelci/builder-config2) Ansible playbook with configuration for kernel builders of the kernelci.org infrastructure. The files containing the secrets (passwords, etc) are hosted encrypted in the repository [builder-config-data](https://github.com/kernelci/builder-config-data)
  
 TODO:
-* https://github.com/kernelci/kci_admin
-* https://github.com/kernelci/builder-config-data
 * https://github.com/kernelci/kernelci-docker
 * https://github.com/kernelci/lava-docker
 * https://github.com/kernelci/lava-slave-docker
