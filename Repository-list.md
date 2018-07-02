@@ -10,7 +10,6 @@ The repositories used actively in KernelCI development are:
 
 * [kernelci-doc](https://github.com/kernelci/kernelci-doc). The only purpose of this repository is to enable the wiki that you're reading now and for having a place to add the images and other files.
 
-Reposi
 
 Other repositories that are kept around for supporting the development of KernelCI:
 
@@ -18,3 +17,21 @@ Other repositories that are kept around for supporting the development of Kernel
 
 * [builder-config2](https://github.com/kernelci/builder-config2) Ansible playbook with configuration for kernel builders of the kernelci.org infrastructure.
  
+TODO:
+* https://github.com/kernelci/kci_admin
+* https://github.com/kernelci/builder-config-data
+* https://github.com/kernelci/kernelci-docker
+* https://github.com/kernelci/lava-docker
+* https://github.com/kernelci/lava-slave-docker
+* https://github.com/kernelci/pkg-lava-dispatcher (fork, is this still used ?)
+* https://github.com/kernelci/lava-server (fork, still used?)
+* https://github.com/kernelci/lava-dispatcher (fork, still used?)
+* https://github.com/kernelci/pkg-lava-server (fork, still used?)
+* https://github.com/kernelci/kernelci-reports-config
+* https://github.com/kernelci/kernelci-reports
+* https://github.com/kernelci/builder-config (obsolete and replaced by builder-config2?)
+* https://github.com/kernelci/cli-examples
+* https://github.com/kernelci/lava-kernel-tests
+* https://github.com/kernelci/kernelci-storage-config
+* https://github.com/kernelci/kernelci-storage
+* https://github.com/kernelci/kernel-bugs
