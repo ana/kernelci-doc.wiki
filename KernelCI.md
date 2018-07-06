@@ -1,6 +1,6 @@
 ## What's KernelCI?
 
-kernelci.org is a community based, open source distributed test automation system focused on upstream Linux kernel development. KernelCI.org builds different kernel trees automatically, boots them in a wide array of devices and make test plans in a few subsystems. The results are reported via a mailing list and the web site.
+KernelCI ([kernelci.org](https://kenelci.org)) is a community based, open source distributed test automation system focussed on upstream Linux kernel development. KernelCI builds many kernel trees automatically, boots them on a wide array of devices and runs test plans for a few subsystems. The results are reported via mailing lists and the web site.
 
 ### Hardware
 
@@ -30,8 +30,8 @@ For the _staging_ infrastructure:
 
 ## Contact 
 
-* IRC Channel: #kernelci in [Freenode](https://freenode.net)
+* IRC Channel: `#kernelci` in [Freenode](https://freenode.net)
 * Mailing lists:
   * [KernelCI discussions](https://groups.io/g/kernelci) - [(list messages are public)](https://groups.io/g/kernelci/topics)
   * [Kernel Build Repors](https://lists.linaro.org/mailman/listinfo/kernel-build-reports) 
-* Private mail: info AT kernelci.org
+* Private email: info AT kernelci.org
