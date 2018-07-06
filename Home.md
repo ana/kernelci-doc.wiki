@@ -2,6 +2,26 @@ Welcome to the kernelci-doc wiki!
 
 This is where all the KernelCI documentation lives.
 
+## What's KernelCI?
+
+kernelci.org is a community based, open source distributed test automation system focused on upstream Linux kernel development. KernelCI.org builds different kernel trees automatically, boots them in a wide array of devices and make test plans in a few subsystems. The results are reported via a mailing list and the web site.
+
+### Hardware
+
+KernelCI.org uses dedicated build servers donated by several companies and community members.
+
+The hardware for the boot tests is distributed in several labs:
+ * Linaro
+ * BayLibre
+ * Collabora
+ * Embedded Bits
+ * Pengutronix
+ * Mark Brown
+ * Jan-Simon Moeller
+ * Tyler
+ * Matt Hart
+ * _Add your name / Company_
+
 ## Links
 * [KernelCI Dashboard - frontend](https://kernelci.org)
 * [KernelCI Dashboard API - backend](https://api.kernelci.org)
