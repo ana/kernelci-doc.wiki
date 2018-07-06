@@ -13,10 +13,11 @@ KernelCI.org uses dedicated build servers donated by several companies and commu
 The hardware for the boot tests is distributed in several labs:
  * [BayLibre](http://lava.baylibre.com:10080/)
  * [Collabora](https://lava.collabora.co.uk/)
- * [LKFT](x)
- * [Pengutronix](x)
+ * [LKFT](https://lkft.validation.linaro.org/)
+ * [Pengutronix](https://hekla.openlab.pengutronix.de/) _(IPv6 only)_
  * [Theobroma Systems](https://lava.theobroma-systems.com/)
- * [Matt Hart](x)
+ * [Matt Hart](http://lava.streamtester.net/)
+ * Bootlin _(LAVA UI is not public)_
 
 ## Links
 * [KernelCI Dashboard - frontend](https://kernelci.org)
