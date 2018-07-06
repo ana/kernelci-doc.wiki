@@ -1,6 +1,6 @@
 ## What's KernelCI?
 
-KernelCI ([kernelci.org](https://kenelci.org)) is a community based, open source distributed test automation system focussed on upstream Linux kernel development. KernelCI builds many kernel trees automatically, boots them on a wide array of devices and runs test plans for a few subsystems. The results are reported via mailing lists and the web site.
+KernelCI ([kernelci.org](https://kernelci.org)) is a community based, open source distributed test automation system focussed on upstream Linux kernel development. KernelCI builds many kernel trees automatically, boots them on a wide array of devices and runs test plans for a few subsystems. The results are reported via mailing lists and the web site.
 
 ### Hardware
 
