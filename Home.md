@@ -11,16 +11,12 @@ kernelci.org is a community based, open source distributed test automation syste
 KernelCI.org uses dedicated build servers donated by several companies and community members.
 
 The hardware for the boot tests is distributed in several labs:
- * Linaro
- * BayLibre
- * Collabora
- * Embedded Bits
- * Pengutronix
- * Mark Brown
- * Jan-Simon Moeller
- * Tyler
- * Matt Hart
- * _Add your name / Company_
+ * [BayLibre](http://lava.baylibre.com:10080/)
+ * [Collabora](https://lava.collabora.co.uk/)
+ * [LKFT](x)
+ * [Pengutronix](x)
+ * [Theobroma Systems](https://lava.theobroma-systems.com/)
+ * [Matt Hart](x)
 
 ## Links
 * [KernelCI Dashboard - frontend](https://kernelci.org)
