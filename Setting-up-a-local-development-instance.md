@@ -24,9 +24,7 @@ This playbook will also install the storage service for hosting the local builds
 The frontend can be installed using the ansible playbook provided at https://github.com/kernelci/kernelci-frontend-config.git 
 
 ## Installing the build system.
-The build system is using Jenkins.
-
-*TODO*
+The build system is using Jenkins. This is not worthwhile documenting at this moment (July 2018), there are plenty of moving parts because we're switching to jenkins pipelines. 
 
 ## Installing LAVA
 
