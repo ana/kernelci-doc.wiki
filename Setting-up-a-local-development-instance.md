@@ -28,8 +28,10 @@ The build system is using Jenkins. This is not worthwhile documenting at this mo
 
 ## Installing LAVA
 
-The documentation on [how to install LAVA(https://validation.linaro.org/static/docs/v2/installing_on_debian.html) is quite good.  The following setup is for those already familiar with LAVA that are running 
+The documentation on how to install LAVA (https://validation.linaro.org/static/docs/v2/installing_on_debian.html) is quite good.  The following setup is for those already familiar with LAVA that are running 
 the lava master and worker in the same virtual machine.
+
+If you are not at all familiar with LAVA, consider using lava-docker: https://github.com/kernelci/lava-docker
 
 1. Install a VM with Debian 9 stretch
 2. Add the stretch-backports repository in `/etc/apt/sources.list` : 
