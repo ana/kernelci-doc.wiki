@@ -33,5 +33,5 @@ For the _staging_ infrastructure:
 * IRC Channel: `#kernelci` in [Freenode](https://freenode.net)
 * Mailing lists:
   * [KernelCI discussions](https://groups.io/g/kernelci) - [(list messages are public)](https://groups.io/g/kernelci/topics)
-  * [Kernel Build Repors](https://lists.linaro.org/mailman/listinfo/kernel-build-reports) 
+  * [Kernel Build Reports](https://lists.linaro.org/mailman/listinfo/kernel-build-reports) 
 * Private email: info AT kernelci.org
