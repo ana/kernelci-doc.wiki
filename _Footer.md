@@ -1,1 +1,1 @@
-[KernelCI](https://kernelci.org) has currently a lot of moving parts and all the information in this wiki is work in progress. This is a public wiki, feel to contribute!
+[KernelCI](https://kernelci.org) has currently a lot of moving parts and all the information in this wiki is work in progress. This is a public wiki, feel free to contribute!
