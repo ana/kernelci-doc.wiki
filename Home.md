@@ -4,4 +4,4 @@ Please check the pages listed in the sidebar at your right. There is a lot infor
 
 It's a public wiki, so everybody is welcome to edit and improve this wiki!
 
-You can start reading here [[https://github.com/kernelci/kernelci-doc/wiki/KernelCI | KernelCI]]
+You can start reading here: [[What's KernelCI | KernelCI]]
