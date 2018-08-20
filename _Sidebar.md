@@ -6,3 +6,4 @@
 * [KernelCI Test Plans](KernelCI-Test-Plans)
 * [Repository list](Repository-list)
 * [Mongo Database Schema (backend)](Mongo-Database-Schema)
+* [Weekly Meeting](Weekly Meeting)
