@@ -26,14 +26,14 @@ The size are estimations since they vary for every architecture.
 
 The Debian images are built directly by the Jenkins server of kernelci.org using [debos](https://github.com/go-debos/debos). The debos recipe for building the Debian images can be found in the [kernelci-build](https://github.com/kernelci/kernelci-build) repository.
 
-## Supported arches
+## Supported archs
 
 In the debian images:
-* armhf 
-* armel
-* arm64
-* x86
-* x86_64
-* mips
-* mipsel 
-* mips64el
+* armhf, 32 bits ARM v7 with floating point, little endian.
+* armel, 32 bits ARM v4t, little endian.
+* arm64, 64 bits ARM v8, little endian. Also known as AArch64.
+* x86, 32 bits. Also known as i386.
+* x86_64, 64 bits x86. Also known as amd64.
+* mips, 32 bits, big endian.
+* mipsel, 32 bits, little endian.
+* mips64el, 64 bits little endian.
