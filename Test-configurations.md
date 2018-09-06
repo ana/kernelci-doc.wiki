@@ -85,19 +85,19 @@ Configuration filters use the following parameters as provided by `lava-v2-jobs-
 * `lab` is the lab name
 
 There are several types of filters:
-### whitelist to only run a test if all the filter conditions are met
+* **whitelist** to only run a test if all the filter conditions are met
 ```yaml
   - whitelist: {defconfig: ['bcm2835_defconfig']}
 ```
 The test will only be run if `bcm2835_defconfig` is in the `defconfig` name.
 
-### blacklist to not run a test if any of the filter conditions is met
+* **blacklist** to not run a test if any of the filter conditions is met
 ```yaml
   - blacklist: {lab: ['lab-baylibre']}
 ```
 The test will not be run if `lab-baylibre` is in the `lab` name.
 
-### combination to only run a test if a given set of values is present in the filter conditions
+* **combination** to only run a test if a given set of values is present in the filter conditions
 ```yaml
   - combination: &arch_defconfig_filter
       keys: ['arch', 'defconfig']
