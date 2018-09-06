@@ -1,4 +1,4 @@
-All the test plan configuration is contained in a YAML file: [`test-configs.yaml`](https://github.com/kernelci/lava-ci/blob/master/test-configs.yaml)
+All the test plan configuration is contained in a YAML file: [`test-configs.yaml`](https://github.com/kernelci/lava-ci/blob/master/test-configs.yaml).  It can be parsed and turned into Python objects using [`libtest_configs`](https://github.com/kernelci/lava-ci/blob/master/lib/test_configs.py).  The primary use-case for this data is to generate and submit LAVA job definitions as done by [`lava-v2-jobs-from-api.py`](https://github.com/kernelci/lava-ci/blob/master/lava-v2-jobs-from-api.py).
 
 There are several sections in this file to describe the main following things:
 
@@ -24,17 +24,86 @@ Each device type has an entry in the `device_types` dictionary.  Here's an examp
       - blacklist: *allmodconfig_filter
       - blacklist: {kernel: ['v3.14']}
 ```
-The various options are:
+The attributes are:
 * `name` needs to match what LAVA labs use to identify a device type
 * `mach` is to define a family of SoCs, originally from the arm board file names
-* `arch` can be used instead of `class`
 * `class` is used here define a particular class of devices such as `arm-dtb` or `arm64-dtb`
-   In this example, the class is architecture-specific so it also defines the `arch` value.
+* `arch` is to define the CPU architecture following the Linux kernel names ('arm', 'arm64', 'x86_64'...)
+* `boot_method` is to define how to boot the device (`uboot`, `grub`...)
+* `dtb` is an optional attribute to specify the name of the device tree.  By default, device types of the `arm-dtb` and `arm64-dtb` class will use `name` if there is no explicit `dtb` attribute.
+* `filters` is an arbitrary list of filters to only run tests with certain configuration combinations.  See the Filters section below for more details.
+
+Note: In this example, the class is architecture-specific so it also defines the `arch` value which is why it does not appear here.
 
 ## How to add a test plan
-_To Do_
-Add an entry in the `test_plans` dictionary.
+
+Each test plan has a set of template files in the [`templates`](https://github.com/kernelci/lava-ci/tree/master/templates) directory and an entry in the `test_plans` dictionary.  For example:
+
+```yaml
+  v4l2:
+    rootfs: debian_stretchtests_ramdisk
+```
+
+It's required to specify a `rootfs` attribute which points to an entry in the `file_systems` dictionary.  The root file system should contain all the tools and test suites required to run the test plan.
+
+When generating LAVA test job definitions, the path to the test template file is created using this default pattern:
+
+```python
+'{plan}/{category}-{method}-{protocol}-{rootfs}-{plan}-template.jinja2'
+```
+
+The `plan` and `rootfs` values are coming from the test plan definition.  The other values are coming from the device and file system type definitions (`method` is the boot method, `protocol` is how to download the kernel etc...).
+
+So when adding a test plan, typically there will be one template with only the test steps and other templates inheriting it to add configuration specific steps.  For example, still with the [`v4l2` test plan](https://github.com/kernelci/lava-ci/tree/master/templates/v4l2):
+
+```bash
+generic-depthcharge-tftp-ramdisk-v4l2-template.jinja2
+generic-uboot-tftp-ramdisk-v4l2-template.jinja2
+v4l2.jinja2
+```
+There are 2 templates to run this test plan on devices that can boot with either U-Boot or Depthcharge.  They both include the test steps defined in `v4l2.jinja2`.
 
 ## How to add a test configuration
-_To Do_
-Add an entry in the `test_configurations` dictionary.
+
+Defining device types, file systems and test plans is necessary but not sufficient to run tests.  There also need to be an entry in the `test_configs` list of dictionaries to essentially bind together a device with a list of test plans.  For example, this device type is configured to run several test plans:
+
+```yaml
+  - device_type: rk3288_veyron_jaq
+    test_plans: [boot, boot_nfs, sleep, usb, v4l2, igt, cros_ec]
+```
+
+It's possible to have several entries with the same `device_type` to define special filters.  For example, if some tests need to only be run on that device in a specific lab, or with a specific defconfig or tree etc...
+
+## Filters
+
+Filters are implemented in `lib.test_config` and all have a `match()` method to determine whether a set of configuration options is compatible with the filter definition.  It will basically return `True` if the test should be run, or `False` otherwise.
+
+Configuration filters use the following parameters as provided by `lava-v2-jobs-from-api.py`:
+* `arch` is the CPU architecture name
+* `defconfig` is the full defconfig name
+* `kernel` is the full kernel version name
+* `lab` is the lab name
+
+There are several types of filters:
+### whitelist to only run a test if all the filter conditions are met
+```yaml
+  - whitelist: {defconfig: ['bcm2835_defconfig']}
+```
+The test will only be run if `bcm2835_defconfig` is in the `defconfig` name.
+
+### blacklist to not run a test if any of the filter conditions is met
+```yaml
+  - blacklist: {lab: ['lab-baylibre']}
+```
+The test will not be run if `lab-baylibre` is in the `lab` name.
+
+### combination to only run a test if a given set of values is present in the filter conditions
+```yaml
+  - combination: &arch_defconfig_filter
+      keys: ['arch', 'defconfig']
+      values:
+        - ['arm', 'multi_v7_defconfig']
+        - ['arm64', 'defconfig']
+        - ['x86', 'x86_64_defconfig']
+```
+The test will only be run if the provided `arch` and `defconfig` pair exactly matches one of the 3 defined `value` combinations.
