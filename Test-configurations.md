@@ -25,13 +25,14 @@ Each device type has an entry in the `device_types` dictionary.  Here's an examp
       - blacklist: {kernel: ['v3.14']}
 ```
 The attributes are:
-* `name` needs to match what LAVA labs use to identify a device type
-* `mach` is to define a family of SoCs, originally from the arm board file names
-* `class` is used here define a particular class of devices such as `arm-dtb` or `arm64-dtb`
+* `name` needs to match what LAVA labs use to identify the device type
+* `mach` is to define a family of SoCs, originally from the `arch/arm/mach-*` board file names
+* `class` is used here to define a particular class of devices such as `arm-dtb` or `arm64-dtb`
 * `arch` is to define the CPU architecture following the Linux kernel names ('arm', 'arm64', 'x86_64'...)
 * `boot_method` is to define how to boot the device (`uboot`, `grub`...)
 * `dtb` is an optional attribute to specify the name of the device tree.  By default, device types of the `arm-dtb` and `arm64-dtb` class will use `name` if there is no explicit `dtb` attribute.
 * `filters` is an arbitrary list of filters to only run tests with certain configuration combinations.  See the Filters section below for more details.
+* `flags` is an arbitrary list of strings with properties of the device type, to also filter out some job configurations.  See the Flags section below for more details.
 
 Note: In this example, the class is architecture-specific so it also defines the `arch` value which is why it does not appear here.
 
@@ -107,3 +108,25 @@ The test will not be run if `lab-baylibre` is in the `lab` name.
         - ['x86', 'x86_64_defconfig']
 ```
 The test will only be run if the provided `arch` and `defconfig` pair exactly matches one of the 3 defined `value` combinations.
+
+## Flags
+
+Device types can have a list of flags, for example:
+
+```yaml
+  meson_gxbb_p200:
+    name: 'meson-gxbb-p200'
+    mach: amlogic
+    class: arm64-dtb
+    boot_method: uboot
+    flags: ['lpae', 'big_endian']
+    filters:
+      - blacklist: {defconfig: ['allnoconfig', 'allmodconfig']}
+```
+
+This can then be used to filter out some jobs, for example `lava-v2-jobs-from-api.py` will pass the `big_endian` flag when the kernel build was for big-endian.
+
+Flags currently in use are:
+* `big_endian` to tell whether the device can boot big-endian kernels
+* `lpae` to tell whether the device can boot kernels built with LPAE enabled (Large Physical Address Extension for ARMv7)
+* `fastboot` to tell if the device can boot with fastboot (not actually used at the moment)
