@@ -2,6 +2,8 @@ KernelCI periodically monitors a series of kernel trees (mainline, stable, next.
 
 As there may have been a topic branch merge with many commits between the last working revision and the now failing one, a bisection is needed in order to isolate the individual commit that introduced the failure.  At least this is the idea, it can get more complicated if several different failures were introduced or if the branch got rebased.
 
+The KernelCI automated bisection is implemented as a [Jenkins Pipeline job](https://github.com/kernelci/kernelci-core/blob/master/jenkins/bisect.jpl), with some functionality in Python.
+
 The current status of automated bisection is as follows:
 
 * triggered for each regression found
