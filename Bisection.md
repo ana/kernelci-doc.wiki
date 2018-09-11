@@ -7,10 +7,11 @@ The current status of automated bisection is as follows:
 * triggered for each regression found
 * only run with plain ramdisk boot tests for now
 * only run on mainline, stable and a few maintainer trees
-* several checks are in place to avoid false positives:
+* several checks are in place to avoid false positives due to board issues:
   * check the initial good and bad revisions coming from the found regression
-  * when the bisection finds a commit, check that it does fail 3 times to avoid intermittent board issues
+  * when the bisection finds a commit, check that it does fail 3 times
   * revert the found commit in-place and check that it does boot 3 times
+  * when started manually, it's also possible to test each kernel iteration several times
 * send an email to a fixed list of recipients who will manually report the result if it appears valid
 
 We've been monitoring the results for a couple of months and haven't had any false positives so far.  There are a few minor things that can be improved, but we're now considering automatically generating the list of recipients including:
