@@ -4,8 +4,7 @@ The test plans are run on LAVA v2 and live in the [kernelci-core](https://github
 
 ## Submitting a test plan
 
-You should always submit your test plans to the repository [kernelci-core-staging](https://github.com/kernelci/kernelci-core-staging)
-and they'll move to [kernelci-core](https://github.com/kernelci/kernelci-core) after they have been successfully tested in the staging infrastructure.
+You should always submit your test plans to the repository [kernelci-core-staging](https://github.com/kernelci/kernelci-core-staging), then some maintainer will merge them in the production repository [kernelci-core](https://github.com/kernelci/kernelci-core) after they have been successfully tested in the staging infrastructure.
 
 The test plan should be in a directory `templates` in a subdirectory with the name of the test plan.
 A easy example to understand how the templates work is [the v4l2 smoke test plan](https://github.com/kernelci/kernelci-core/tree/master/templates/v4l2).
