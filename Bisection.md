@@ -19,9 +19,11 @@ The current status of automated bisection is as follows:
 We've been monitoring the results for a couple of months and haven't had any false positives so far.  There are a few minor things that can be improved, but we're now considering automatically generating the list of recipients including:
 
 * kernelci-build-reports mailing list
-* author, committer, signed-off-by, reviewed-by individuals
+* author, committer, signed-off-by, reviewed-by individuals from the found "bad" commit
 * mailing list(s) associated with the tree being bisected
 * maintainer and/or mailing list associated with the areas of the code touched by the commit found
+
+One thing to note about reporting the found commit is that in many cases the actual problem lies somewhere else and was merely unmasked by a new change.  So we need to be careful with how the results are reported as the author of a commit is not necessarily responsible for the kernel failure.  Sometimes it can also be the result of separate valid changes that fail when merged together etc...
 
 Future improvements to the automated bisection are:
 * extend to linux-next (which gets rebased on a daily basis and has typically many more bugs)
