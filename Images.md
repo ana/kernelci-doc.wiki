@@ -10,6 +10,8 @@ They include a minimal Debian Stretch system that can run some of the basic test
 * **Debian Stretch Tests** hosted at http://storage.kernelci.org/images/rootfs/debian/stretchtests/
 They include a minimal Debian Stretch system with some test suites built from git, at the time of writing these lines, they are [v4l2](https://git.linuxtv.org/v4l-utils.git) and [IGT](https://anongit.freedesktop.org/git/drm/igt-gpu-tools.git/) built on top of [drm](https://cgit.freedesktop.org/mesa/drm/) also directly from git.
 
+These file systems are also described in the [YAML test configuration](https://github.com/kernelci/kernelci-core/blob/master/test-configs.yaml#L21) used by the KernelCI code.
+
 The Debian images are available for the following architectures: armhf, armel, arm64, x86 (or i386), x86_64 (or amd64), mips, mipsel and mips64el.
 
 They are provided in different formats:
