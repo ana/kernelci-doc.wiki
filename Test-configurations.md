@@ -1,4 +1,4 @@
-All the test plan configuration is contained in a YAML file: [`test-configs.yaml`](https://github.com/kernelci/lava-ci/blob/master/test-configs.yaml).  It can be parsed and turned into Python objects using [`libtest_configs`](https://github.com/kernelci/lava-ci/blob/master/lib/test_configs.py).  The primary use-case for this data is to generate and submit LAVA job definitions as done by [`lava-v2-jobs-from-api.py`](https://github.com/kernelci/lava-ci/blob/master/lava-v2-jobs-from-api.py).
+All the test plan configuration is contained in a YAML file: [`test-configs.yaml`](https://github.com/kernelci/kernelci-core/blob/master/test-configs.yaml).  It can be parsed and turned into Python objects using [`libtest_configs`](https://github.com/kernelci/kernelci-core/blob/master/lib/test_configs.py).  The primary use-case for this data is to generate and submit LAVA job definitions as done by [`lava-v2-jobs-from-api.py`](https://github.com/kernelci/kernelci-core/blob/master/lava-v2-jobs-from-api.py).
 
 There are several sections in this file to describe the main following things:
 
@@ -60,7 +60,7 @@ Flags currently in use are:
 
 ## How to add a test plan
 
-Each test plan has a set of template files in the [`templates`](https://github.com/kernelci/lava-ci/tree/master/templates) directory and an entry in the `test_plans` dictionary.  For example:
+Each test plan has a set of template files in the [`templates`](https://github.com/kernelci/kernelci-core/tree/master/templates) directory and an entry in the `test_plans` dictionary.  For example:
 
 ```yaml
   v4l2:
@@ -77,7 +77,7 @@ When generating LAVA test job definitions, the path to the test template file is
 
 The `plan` and `rootfs` values are coming from the test plan definition.  The other values are coming from the device and file system type definitions (`method` is the boot method, `protocol` is how to download the kernel etc...).
 
-So when adding a test plan, typically there will be one template with only the test steps and other templates inheriting it to add configuration specific steps.  For example, still with the [`v4l2` test plan](https://github.com/kernelci/lava-ci/tree/master/templates/v4l2):
+So when adding a test plan, typically there will be one template with only the test steps and other templates inheriting it to add configuration specific steps.  For example, still with the [`v4l2` test plan](https://github.com/kernelci/kernelci-core/tree/master/templates/v4l2):
 
 ```bash
 generic-depthcharge-tftp-ramdisk-v4l2-template.jinja2
