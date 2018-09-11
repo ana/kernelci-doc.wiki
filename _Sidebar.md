@@ -4,6 +4,7 @@
 * [Setting up a local development instance](Setting-up-a-local-development-instance)
 * [rootfs images used by KernelCI](Images)
 * [KernelCI Test Plans](KernelCI-Test-Plans)
+* [Test configurations](Test-configurations)
 * [Repository list](Repository-list)
 * [Mongo Database Schema (backend)](Mongo-Database-Schema)
 * [Weekly Meeting](Weekly-Meeting)
