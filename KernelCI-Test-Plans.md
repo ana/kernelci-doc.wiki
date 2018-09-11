@@ -1,15 +1,14 @@
 # Intro to Test Plans in KernelCI
 
-The plan test are run on LAVA v2 and live in the [lava-ci](https://github.com/kernelci/lava-ci) repository.
+The test plans are run on LAVA v2 and live in the [kernelci-core](https://github.com/kernelci/kernelci-core) repository.  They are described in the [YAML test configuration](https://github.com/kernelci/kernelci-core/blob/master/test-configs.yaml).
 
 ## Submitting a test plan
 
-You should always submit your test plans to the repository [lava-ci-staging](https://github.com/kernelci/lava-ci-staging)
-and they'll move to [lava-ci](https://github.com/kernelci/lava-ci) after they have been succesfully tested in the staging
-infrastructure.
+You should always submit your test plans to the repository [kernelci-core-staging](https://github.com/kernelci/kernelci-core-staging)
+and they'll move to [kernelci-core](https://github.com/kernelci/kernelci-core) after they have been successfully tested in the staging infrastructure.
 
 The test plan should be in a directory `templates` in a subdirectory with the name of the test plan.
-A easy example to understand how the templates work is [the v4l2 smoke test plan](https://github.com/kernelci/lava-ci/tree/master/templates/v4l2).
+A easy example to understand how the templates work is [the v4l2 smoke test plan](https://github.com/kernelci/kernelci-core/tree/master/templates/v4l2).
 
 Please, [read the LAVA v2 documentation](https://validation.linaro.org/static/docs/v2/) if you are not familiar with the YAML specification for LAVA jobs.
 
