@@ -56,7 +56,7 @@ This can then be used to filter out some jobs, for example `lava-v2-jobs-from-ap
 Flags currently in use are:
 * `big_endian` to tell whether the device can boot big-endian kernels
 * `lpae` to tell whether the device can boot kernels built with LPAE enabled (Large Physical Address Extension for ARMv7)
-* `fastboot` to tell if the device can boot with fastboot (not actually used at the moment)
+* `fastboot` to tell if the device can boot with fastboot (stored in jobs meta-data but not actively used)
 
 ## How to add a test plan
 
@@ -145,3 +145,31 @@ Similarly, this defines the default filters for all the devices.  Typically it d
 
 ## How to add a file system
 
+File systems are all the user-space files.  They are required to contain the necessary dependencies in order to run the test plans associated with them.
+
+Each file system has a type to define the base URL and architecture names, for example:
+
+```yaml
+  buildroot:
+    url: 'http://storage.kernelci.org/images/rootfs/buildroot/kci-2018.05'
+    arch_map:
+      arm64be: {arch: arm64, endian: big}
+      armeb:   {arch: arm,   endian: big}
+      armel:   {arch: arm}
+```
+* `url` is the base URL where the file systems can be downloaded
+* `arch_map` is a dictionary to translate kernel architecture names into file system specific names
+
+Then file systems can be defined for each type, with some additional information to work out the full URL of each variant.  For example:
+
+```yaml
+  buildroot_ramdisk:
+    type: buildroot
+    ramdisk: '{arch}/base/rootfs.cpio.gz'
+
+  buildroot_nfs:
+    type: buildroot
+    nfs: '{arch}/base/rootfs.tar.xz'
+```
+
+These file systems both use the same type.  They provide different URLs for different variants (ramdisk and NFS in this case).  The URL names such as `ramdisk` or `nfs` are arbitrary and used by `lava-v2-jobs-from-api.py` to populate LAVA job definitions.  The `{arch}` template value will be replaced by one of the entries in the `arch_map` for the file system type or the regular kernel one.
