@@ -109,6 +109,18 @@ The test will not be run if `lab-baylibre` is in the `lab` name.
 ```
 The test will only be run if the provided `arch` and `defconfig` pair exactly matches one of the 3 defined `value` combinations.
 
+## Default filters
+
+In order to avoid duplicating or referencing the same filters everywhere, there are some default filters which apply to all test configurations.  Any filter explicitly defined will take precedence over the default ones.
+
+* `test_plan_default_filters`
+
+This filter definition acts as the default for all test plans.  It's essentially there to only test the relevant defconfig for each arch (i.e. multi_v7_defconfig on arm, defconfig on arm64 etc...).
+
+* `device_default_filters`
+
+Similarly, this defines the default filters for all the devices.  Typically it disables things that can't be run on most devices, such as the `allmodconfig` kernels as they are too large to boot from a ramdisk with all the modules.
+
 ## Flags
 
 Device types can have a list of flags, for example:
@@ -130,3 +142,6 @@ Flags currently in use are:
 * `big_endian` to tell whether the device can boot big-endian kernels
 * `lpae` to tell whether the device can boot kernels built with LPAE enabled (Large Physical Address Extension for ARMv7)
 * `fastboot` to tell if the device can boot with fastboot (not actually used at the moment)
+
+## How to add a file system
+
