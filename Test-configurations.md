@@ -36,6 +36,28 @@ The attributes are:
 
 Note: In this example, the class is architecture-specific so it also defines the `arch` value which is why it does not appear here.
 
+### Flags
+
+Device types can also have a list of flags, for example:
+
+```yaml
+  meson_gxbb_p200:
+    name: 'meson-gxbb-p200'
+    mach: amlogic
+    class: arm64-dtb
+    boot_method: uboot
+    flags: ['lpae', 'big_endian']
+    filters:
+      - blacklist: {defconfig: ['allnoconfig', 'allmodconfig']}
+```
+
+This can then be used to filter out some jobs, for example `lava-v2-jobs-from-api.py` will pass the `big_endian` flag when the kernel build was for big-endian.
+
+Flags currently in use are:
+* `big_endian` to tell whether the device can boot big-endian kernels
+* `lpae` to tell whether the device can boot kernels built with LPAE enabled (Large Physical Address Extension for ARMv7)
+* `fastboot` to tell if the device can boot with fastboot (not actually used at the moment)
+
 ## How to add a test plan
 
 Each test plan has a set of template files in the [`templates`](https://github.com/kernelci/lava-ci/tree/master/templates) directory and an entry in the `test_plans` dictionary.  For example:
@@ -120,28 +142,6 @@ This filter definition acts as the default for all test plans.  It's essentially
 * `device_default_filters`
 
 Similarly, this defines the default filters for all the devices.  Typically it disables things that can't be run on most devices, such as the `allmodconfig` kernels as they are too large to boot from a ramdisk with all the modules.
-
-## Flags
-
-Device types can have a list of flags, for example:
-
-```yaml
-  meson_gxbb_p200:
-    name: 'meson-gxbb-p200'
-    mach: amlogic
-    class: arm64-dtb
-    boot_method: uboot
-    flags: ['lpae', 'big_endian']
-    filters:
-      - blacklist: {defconfig: ['allnoconfig', 'allmodconfig']}
-```
-
-This can then be used to filter out some jobs, for example `lava-v2-jobs-from-api.py` will pass the `big_endian` flag when the kernel build was for big-endian.
-
-Flags currently in use are:
-* `big_endian` to tell whether the device can boot big-endian kernels
-* `lpae` to tell whether the device can boot kernels built with LPAE enabled (Large Physical Address Extension for ARMv7)
-* `fastboot` to tell if the device can boot with fastboot (not actually used at the moment)
 
 ## How to add a file system
 
