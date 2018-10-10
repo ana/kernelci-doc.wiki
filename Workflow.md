@@ -24,7 +24,17 @@ git push staging staging-YYYYMMDD
 git checkout -b pr/staging-YYYYMMDD
 git remote update prod
 git rebase -i staging-<old-tag> --onto=prod/master
+```
+At this point it's worth comparing the staging branch for the PR with the staging-master branch to check all the changes are in the PR:
+
+``` plain
+git diff staging-master staging-YYYYMMDD
+```
+
+If it all looks OK then push it to your forked repo:
+
+``` plain
 git push origin HEAD:staging-YYYYMMDD
 ```
 
-Then visit your `kernelci-core` clone and create a PR as usual from there.  Add a description with a summary of the changes in the PR.
+Then visit your `kernelci-core` fork and create a PR as usual from there.  Add a description with a summary of the changes in the PR.
