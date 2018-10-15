@@ -1,5 +1,6 @@
 * [What's KernelCI?](KernelCI)
 
+* [Architecture Overview](Architecture-Overview)
 * [Contributing to KernelCI](Contributing-to-KernelCI)
 * [Setting up a local development instance](Setting-up-a-local-development-instance)
 * [rootfs images used by KernelCI](Images)
