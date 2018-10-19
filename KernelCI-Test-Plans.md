@@ -1,20 +1,19 @@
 # Intro to Test Plans in KernelCI
 
-The test plans are run on LAVA v2 and live in the [kernelci-core](https://github.com/kernelci/kernelci-core) repository.  They are described in the [YAML test configuration](https://github.com/kernelci/kernelci-core/blob/master/test-configs.yaml).
+The test plans are run on LAVA v2 and live in the [kernelci-core](https://github.com/kernelci/kernelci-core) repository.  They are described in the file [`test-configs.yaml`](https://github.com/kernelci/kernelci-core/blob/master/test-configs.yaml).
 
-## Submitting a test plan
+## Creating a test plan
 
 You should always submit your test plans to the repository [kernelci-core-staging](https://github.com/kernelci/kernelci-core-staging), then some maintainer will merge them in the production repository [kernelci-core](https://github.com/kernelci/kernelci-core) after they have been successfully tested in the staging infrastructure.
 
-The test plan should be in a directory `templates` in a subdirectory with the name of the test plan.
+The test plan should be place under the directory `templates` in a subdirectory with the name of the test plan.
 A easy example to understand how the templates work is [the v4l2 smoke test plan](https://github.com/kernelci/kernelci-core/tree/master/templates/v4l2).
 
 Please, [read the LAVA v2 documentation](https://validation.linaro.org/static/docs/v2/) if you are not familiar with the YAML specification for LAVA jobs.
 
-## Generating the test plans
+Once you have added your test plan, you should update the  [`test-configs.yaml` file](https://github.com/kernelci/kernelci-core/blob/master/test-configs.yaml) accordingly. This file is documented in the page [[Test-configurations]].
 
-TODO: to document after https://github.com/kernelci/lava-ci-staging/pull/96 has been merged.
-
+Then you'll be able to generate and submit LAVA job definitions as done running [`lava-v2-jobs-from-api.py`](https://github.com/kernelci/kernelci-core/blob/master/lava-v2-jobs-from-api.py).
 
 ## Current test plans
 
