@@ -22,22 +22,25 @@ Never send a pull request to this repository directly, instead send your changes
 
 * [lava-docker](https://github.com/kernelci/lava-docker) and [lava-slave-docker](https://github.com/kernelci/lava-slave-docker) These repos are the code for the lava docker containers at [https://hub.docker.com/u/kernelci/](https://hub.docker.com/u/kernelci/)
 
+
 ## Deprecated repositories
 
 * [kernelci-build](https://github.com/kernelci/kernelci-build) contains all the scripts to build the kernels in production KernelCI and the code for other Jenkins jobs needed to build the tarballs used by the lava tests. Never send a pull request to this repository directly, instead send your changes to the staging repository [kernelci-build-staging](https://github.com/kernelci/kernelci-build-staging)
 
 * [lava-ci](https://github.com/kernelci/lava-ci) contains all the LAVA CI files used in production KernelCI. Never send a pull request to this repository directly, instead send your changes to the staging repository [lava-ci-staging](https://github.com/kernelci/lava-ci-staging)
 
+* [builder-config](https://github.com/kernelci/builder-config) replaced by [builder-config2](https://github.com/kernelci/builder-config2)
+
 
 ## Unknown
-* https://github.com/kernelci/kernelci-docker
+* [kernelci-docker](https://github.com/kernelci/kernelci-docker) Docker containers configurations for KernelCI. Not updated, check instead: https://github.com/lucj/kernelci-docker/
+
 * https://github.com/kernelci/pkg-lava-dispatcher (fork, is this still used ?)
 * https://github.com/kernelci/lava-server (fork, still used?)
 * https://github.com/kernelci/lava-dispatcher (fork, still used?)
 * https://github.com/kernelci/pkg-lava-server (fork, still used?)
 * https://github.com/kernelci/kernelci-reports-config
 * https://github.com/kernelci/kernelci-reports
-* https://github.com/kernelci/builder-config (obsolete and replaced by builder-config2?)
 * https://github.com/kernelci/cli-examples
 * https://github.com/kernelci/lava-kernel-tests
 * https://github.com/kernelci/kernelci-storage-config
