@@ -26,7 +26,7 @@ And 3 rootfs with full debian systems in different formats:
 
 The size are estimations since they vary for every architecture.
 
-The Debian images are built directly by the Jenkins server of kernelci.org using [debos](https://github.com/go-debos/debos). The debos recipe for building the Debian images can be found in the [kernelci-build](https://github.com/kernelci/kernelci-build) repository.
+The Debian images are built directly by the Jenkins server of kernelci.org using [debos](https://github.com/go-debos/debos). The debos recipe for building the Debian images can be found in the [kernelci-core](https://github.com/kernelci/kernelci-core) repository.
 
 ## Supported archs
 
